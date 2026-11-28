@@ -3,7 +3,7 @@ print("Hello, here are your clocks so you stop procrastinating")
 
 # website: http://127.0.0.1:8000
 # python manage.py runserver   
-#  
+
 
 
 """1
@@ -217,4 +217,11 @@ More changes in timers/views.py
 
 """
 
+"""
+"""
+
+# const timer = document.getElementById("timer-1");
+#   const — deklaruje zmienną, której nie można później przypisać innej wartości.
+#   document — reprezentuje dokument HTML strony
+#   getElementById() — znajduje element o podanym identyfikatorze
 
