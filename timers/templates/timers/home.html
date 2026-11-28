@@ -23,7 +23,9 @@
         <p>No active timers</p>
 
                 
-        <form>
+
+        <form method="POST">
+            {% csrf_token %}
             <label for="activity">Activity:</label><br>
             <input type="text" id="activity" name="activity" required><br>
 
@@ -32,14 +34,36 @@
             <button type="submit">Add an activity</button><br>
         </form>
         
+
         {% if activity %}               <!-- sprawdza czy aktywnosc jest przekazana -->
             <h3>Your activity:</h3>
             <!-- activity and duration - prints values -->
             <p>{{ activity }} — {{ duration }} minutes</p>
         {% endif %}                     <!-- koniec warunku -->
 
+        {% for activity in activities %}
+            <div class="activity">
+                <h3>{{ activity.name }}</h3>
+
+                <p id="timer-{{ activity.id }}">
+                    {{ activity.duration }}:00
+                </p>
+
+                <button type="button">
+                    Start
+                </button>
+            </div>
+        {% endfor %}
+
 
     </main>
+
+
+
+    <script>
+        const timer = document.getElementById("timer-1");
+        timer.textContent = "TEST";
+    </script>
 
 </body>
 </html>

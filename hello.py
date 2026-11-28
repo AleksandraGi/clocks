@@ -6,7 +6,7 @@ print("Hello, here are your clocks so you stop procrastinating")
 #  
 
 
-"""
+"""1
 ### __1__ INITIAL EDITS - SZKIELET
 in powershel run:
 - python -m venv .venv
@@ -27,8 +27,7 @@ when issues run:
 python manage.py migrate
 """
 
-
-"""
+"""2
 ### __2__ FIRST SITE
 In file config/settings.py change INSTALLED_APPS to
 INSTALLED_APPS = [
@@ -120,7 +119,7 @@ timers/views.py — obsługuje żądanie i wybiera szablon.
 home.html — odpowiada za zawartość strony.
 """
 
-"""
+"""3
 ### __3__ CHANGES TO WEBSITE
 Added form to the home.html
 <form>
@@ -132,7 +131,7 @@ Added form to the home.html
 </form>
 """
 
-"""
+"""4
 ### __4__ READ DATA FROM WEBSITE
 timers/views.py change to:
 from django.shortcuts import render
@@ -165,12 +164,21 @@ Składnia szablonów Django, a nie zwykły HTML.
 - {% endif %} — kończy warunek.
 """
 
-"""
+"""5
 ### __5__ CREATING MODEL
+timers/models.py:
+from django.db import models
+class Activity(models.Model):
+    name = models.CharField(max_length=100)
+    duration = models.PositiveIntegerField()
+activities have 2 fieds: 
+name - CharField - text with max length = 100
+duration - PositiveIntegerField - positive number (int)
+Django automativally adds id field
 """
 
-"""
-### SAVING ACTIVITY IN DATABASE
+"""6
+### __6__ SAVING ACTIVITY IN DATABASE
 python manage.py makemigrations   -   prepares migration - instrukcję zmiany struktury bazy danych na podstawie modelu
 python manage.py migrate  -   wykonuje przygotowane zmiany w bazie danych
 
@@ -179,5 +187,34 @@ makemigrations - django prepares instruction of changes
 migrate - changes are made in SQLite
 
 
+1. makemigrations — przygotuj plan
+Django sprawdza modele i tworzy plik opisujący, jakie zmiany trzeba wykonać w bazie danych.
+Na przykład: „Utwórz tabelę Activity z kolumnami name i duration”
+2. migrate — wykonaj plan
+Django odczytuje przygotowane migracje i wprowadza odpowiednie zmiany w rzeczywistej bazie danych SQLite.
+
+Rozdzielenie tych czynności daje nam kontrolę nad zmianami w bazie danych.
+
+
+Dodanie do formularza w html:
+<form method="POST">
+    {% csrf_token %}
+
+method="POST" — informuje przeglądarkę, że dane mają zostać wysłane metodą POST, a nie GET
+{% csrf_token %} — dodaje zabezpieczenie wymagane przez Django przy wysyłaniu formularzy POST
+
+Zmiana w timers/views.py:
+    activity = request.POST.get("activity")
+    duration = request.POST.get("duration")
+
+request.POST is an object that is similar to a dictionary that stores data from the form
+.get() returns the value of the item with the specified key
+
+More changes in timers/views.py
+
+
+
 
 """
+
+
